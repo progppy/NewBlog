@@ -5,6 +5,7 @@ pubDate: '2026-12-18'
 ---
 
 > 参考：[JavaGuide - MySQL 三大日志](https://javaguide.cn/database/mysql/mysql-logs.html)
+>
 > 阅读方式：先看第 0 节的全局图，再按"目标 → 方案 → 子方案"逐层往下读。
 
 ---
@@ -13,22 +14,18 @@ pubDate: '2026-12-18'
 
 事务要保证 ACID。InnoDB 对每个目标都有对应的实现方案：
 
-```mermaid
-flowchart TD
-    ACID["事务 ACID"] --> A["A 原子性"]
-    ACID --> D["D 持久性"]
-    ACID --> I["I 隔离性"]
-    ACID --> C["C 一致性"]
-
-    A --> Undo["undo log：记录旧值，失败时回滚"]
-    D --> Redo["redo log：WAL，崩溃后重放"]
-    I --> MVCC["MVCC：快照读 vs 写"]
-    I --> Lock["锁：写 vs 写、当前读 vs 写"]
-    MVCC --> Chain["版本链（由 undo log 构成）"]
-    MVCC --> RV["ReadView"]
-    Lock --> RowLock["行锁"]
-    Lock --> GapLock["间隙锁（仅 RR）"]
-    C --> Goal["目的：A、D、I 是手段，C 是结果"]
+```text
+事务 ACID
+├─ A 原子性 → undo log（记录旧值，失败时回滚）
+├─ D 持久性 → redo log（WAL，崩溃后重放）
+├─ I 隔离性
+│  ├─ MVCC（快照读 vs 写）
+│  │  ├─ 版本链（由 undo log 构成）
+│  │  └─ ReadView
+│  └─ 锁（写 vs 写、当前读 vs 写）
+│     ├─ 行锁
+│     └─ 间隙锁（仅 RR）
+└─ C 一致性 → 目的：A、D、I 是手段，C 是结果
 ```
 
 | 目标 | 方案 | 一句话 |

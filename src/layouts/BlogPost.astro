@@ -29,24 +29,31 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				box-shadow: var(--box-shadow);
 			}
 			.prose {
-				width: 720px;
+				width: 860px;
 				max-width: calc(100% - 2em);
 				margin: auto;
-				padding: 1em;
+				padding: 1em 0;
 				color: rgb(var(--gray-dark));
 			}
 			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
+				margin-bottom: 1.6em;
+				padding: 1.2em 0 0.4em;
 				text-align: center;
-				line-height: 1;
+				line-height: 1.3;
 			}
 			.title h1 {
-				margin: 0 0 0.5em 0;
+				margin: 0.4em auto 0.6em;
+				font-size: 2.2em;
+				line-height: 1.3;
+			}
+			.title hr {
+				max-width: 200px;
+				margin: 1.4em auto 0;
 			}
 			.date {
-				margin-bottom: 0.5em;
+				margin-bottom: 0.6em;
 				color: rgb(var(--gray));
+				font-size: 0.9em;
 			}
 			.last-updated-on {
 				font-style: italic;
